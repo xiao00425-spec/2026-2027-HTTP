@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>2026—2027 考题答题卡</title>
+  <style>
+    :root{--bg:#f4f6fb;--paper:#fff;--ink:#182034;--muted:#667085;--line:#e5e9f2;--brand:#4f46e5;--brand2:#7c3aed;--soft:#eef2ff;--good:#067647;--good-bg:#ecfdf3;--bad:#b42318;--bad-bg:#fff1f0;--warn:#a15c00;--shadow:0 12px 36px rgba(30,42,80,.07);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;line-height:1.7}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%}.hidden{display:none!important}
+    .topbar{height:68px;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:15px;box-shadow:0 6px 16px rgba(79,70,229,.24)}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.08em}.local-pill{display:flex;align-items:center;gap:7px;color:#475467;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.dot{width:7px;height:7px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 3px #d1fadf}
+    .container{width:min(1440px,94vw);margin:0 auto}.hero{padding:58px 0 32px;display:grid;grid-template-columns:1.4fr .8fr;gap:32px;align-items:end}.eyebrow{color:var(--brand);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.18;margin:12px 0 16px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);max-width:720px}.hero-note{background:linear-gradient(145deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:18px;padding:20px 22px;font-size:13px;color:#41457a}.hero-note strong{display:block;color:#312e81;margin-bottom:5px;font-size:14px}
+    .subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:44px}.subject-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:340px;position:relative;overflow:hidden}.subject-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent,var(--brand))}.subject-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.subject-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent,var(--brand)) 10%,white);color:var(--accent,var(--brand));font-weight:900;font-size:18px}.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;background:#f2f4f7;color:#475467;font-size:11px;font-weight:700;white-space:nowrap}.tag.ai{background:#fff7ed;color:#c4320a}.subject-card h2{font-size:24px;margin:20px 0 3px}.subject-sub{color:var(--muted);font-size:14px;margin:0 0 20px}.subject-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.stat{background:#f8fafc;border-radius:12px;padding:10px 12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:16px}.progress-track{height:7px;background:#eef0f5;border-radius:999px;overflow:hidden}.progress-fill{height:100%;background:var(--accent,var(--brand));border-radius:inherit;transition:width .25s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:7px 0 20px}.card-action{margin-top:auto;width:100%;border:0;border-radius:12px;padding:12px 16px;background:var(--ink);color:#fff;font-weight:700;transition:.2s}.card-action:hover{background:var(--accent,var(--brand));transform:translateY(-1px)}.last-score{font-size:12px;color:var(--good);margin-top:10px;text-align:center;min-height:20px}.page-footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
+    .exam-header{padding:28px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}.exam-title-wrap{display:flex;align-items:center;gap:16px}.back-btn,.ghost-btn,.primary-btn,.danger-btn,.small-btn{border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font-weight:700;font-size:13px}.back-btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}.exam-header h1{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0}.exam-header p{margin:4px 0 0;color:var(--muted);font-size:13px}.exam-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.primary-btn{border-color:var(--brand);background:var(--brand);color:#fff;padding:11px 20px}.primary-btn:hover{background:#4338ca}.danger-btn{color:var(--bad)}.danger-btn:hover{background:var(--bad-bg)}
+    .notice{border:1px solid #dbe3ff;background:#f5f7ff;color:#414b73;border-radius:14px;padding:12px 16px;font-size:13px;margin-bottom:18px;display:flex;justify-content:space-between;gap:16px}.save-state{white-space:nowrap;color:var(--muted)}.result-card{background:linear-gradient(135deg,#272269,#4f46e5);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:20px;box-shadow:0 14px 30px rgba(53,48,150,.18);display:flex;align-items:center;justify-content:space-between;gap:24px}.result-score{font-size:36px;font-weight:900;line-height:1.1}.result-score small{font-size:16px;opacity:.7}.result-detail{font-size:13px;opacity:.86}.result-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.result-badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);padding:4px 10px;border-radius:999px;font-size:12px}
+    .exam-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:50px}.sidebar{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 110px);overflow:auto}.sidebar h3{margin:0 0 4px;font-size:14px}.sidebar-help{color:var(--muted);font-size:11px;margin-bottom:16px}.nav-section{margin:16px 0}.nav-section-title{font-size:12px;font-weight:800;color:#475467;margin-bottom:8px}.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.number-btn{border:1px solid var(--line);background:#fff;border-radius:7px;height:30px;padding:0;font-size:11px;color:#667085}.number-btn.answered{background:var(--soft);border-color:#c7d2fe;color:#3730a3;font-weight:800}.number-btn.correct{background:var(--good-bg);border-color:#abefc6;color:var(--good)}.number-btn.incorrect{background:var(--bad-bg);border-color:#fecdca;color:var(--bad)}.legend{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:18px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#fff;border:1px solid var(--line)}.legend .l-a{background:var(--soft);border-color:#c7d2fe}.legend .l-g{background:var(--good-bg);border-color:#abefc6}.legend .l-b{background:var(--bad-bg);border-color:#fecdca}
+    .paper-section{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden}.section-heading{padding:20px 24px;background:#fafbff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.section-heading h2{font-size:18px;margin:0}.section-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}.section-points{font-size:12px;font-weight:800;color:var(--brand);white-space:nowrap}.question{padding:24px;border-bottom:1px solid var(--line);scroll-margin-top:92px}.question:last-child{border-bottom:0}.question.correct{box-shadow:inset 3px 0 #12b76a}.question.incorrect{box-shadow:inset 3px 0 #f04438}.q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}.q-number{min-width:34px;height:34px;border-radius:10px;background:var(--soft);color:#3730a3;display:grid;place-items:center;font-weight:900;font-size:13px}.q-title{font-size:15px;font-weight:650;flex:1;white-space:pre-line}.q-points{font-size:11px;color:var(--muted);white-space:nowrap;background:#f8fafc;padding:3px 8px;border-radius:6px}.q-type{font-size:11px;color:var(--brand);white-space:nowrap}.question-image{display:block;margin:8px auto 20px;max-height:360px;object-fit:contain;border:1px solid #edf0f5;border-radius:10px;background:#fff}.option-list{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;cursor:pointer;transition:.15s;background:#fff}.option:hover{border-color:#a5b4fc;background:#fafaff}.option:has(input:checked){border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 1px var(--brand)}.option input{margin:6px 0 0;accent-color:var(--brand);flex:none}.option-letter{font-weight:900;color:#475467;min-width:16px}.option-text{flex:1;font-size:14px}.blank-group{margin:12px 0 18px;padding:15px;background:#fafbfe;border:1px solid #edf0f6;border-radius:14px}.blank-group:last-child{margin-bottom:0}.blank-label{font-size:12px;font-weight:800;color:#475467;margin-bottom:10px}.fill-list{display:grid;gap:12px}.fill-row{display:flex;align-items:center;gap:12px}.fill-row label{font-size:12px;color:var(--muted);min-width:58px}.fill-input{width:min(100%,420px);border:1px solid #d9dfeb;background:#fff;border-radius:10px;padding:10px 12px;outline:none;color:var(--ink)}.fill-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #e0e7ff}.answer-input{width:100%;min-height:128px;resize:vertical;border:1px solid #d9dfeb;border-radius:12px;padding:13px;outline:none;line-height:1.7}.answer-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #e0e7ff}.answer-input::placeholder,.fill-input::placeholder{color:#a5adbd}.subjective-tools{display:flex;align-items:center;gap:10px;margin-top:12px}.unscored{font-size:11px;color:var(--muted)}.reference{margin-top:14px;padding:16px 18px;background:#f6f8fc;border-left:3px solid var(--brand);border-radius:0 12px 12px 0;font-size:14px;white-space:pre-line}.reference strong{display:block;color:#3730a3;margin-bottom:6px}.reference pre{white-space:pre-wrap;font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}.feedback{margin-top:14px;padding:12px 14px;border-radius:11px;font-size:13px}.feedback.good{background:var(--good-bg);color:var(--good)}.feedback.bad{background:var(--bad-bg);color:var(--bad)}.feedback.missed{background:#fffaeb;color:var(--warn)}.feedback-row{display:flex;gap:14px;flex-wrap:wrap}.feedback-row span{word-break:break-all}.student-panel{margin:20px 24px 0;padding:16px;border:1px solid #e0e7ff;background:#f5f7ff;border-radius:14px}.student-panel h3{font-size:14px;margin:0 0 6px}.student-panel p{font-size:12px;color:var(--muted);margin:0 0 12px}.student-controls{display:flex;gap:10px;flex-wrap:wrap}.student-controls input{width:150px;border:1px solid #c7d2fe;border-radius:9px;padding:8px 10px}.submit-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}.submit-bar p{margin:0;color:var(--muted);font-size:12px}.submit-bar strong{color:var(--ink)}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#101828;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 8px 30px rgba(0,0,0,.2)}.toast.show{opacity:1;transform:translate(-50%,0)}.storage-error{background:var(--bad-bg);color:var(--bad);border-color:#fecdca}
+    @media(max-width:1050px){.subject-grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-note{max-width:720px}.exam-layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.number-grid{grid-template-columns:repeat(12,1fr)}.nav-section{display:inline-block;vertical-align:top;width:100%}.legend{display:none}}
+    @media(max-width:700px){.topbar{height:60px;padding:0 16px}.local-pill{font-size:0;padding:7px}.local-pill .dot{margin:0}.container{width:min(100% - 24px,1440px)}.hero{padding:34px 0 22px}.hero h1{font-size:34px}.subject-grid{grid-template-columns:1fr}.subject-card{min-height:310px}.exam-header{align-items:flex-start;flex-direction:column}.exam-actions{width:100%;justify-content:flex-start}.exam-actions .primary-btn{flex:1}.notice{flex-direction:column;gap:2px}.result-card{align-items:flex-start;flex-direction:column}.question{padding:19px 16px}.section-heading{padding:17px 16px}.section-points{display:none}.q-head{gap:9px}.q-number{min-width:30px;height:30px}.q-points{display:none}.number-grid{grid-template-columns:repeat(8,1fr)}.submit-bar{flex-direction:column;align-items:stretch}.submit-bar .primary-btn{width:100%}.student-panel{margin:16px 16px 0}.option{padding:10px}.fill-row{align-items:flex-start;flex-direction:column;gap:4px}.fill-input{width:100%}}
+    @media print{.topbar,.sidebar,.exam-actions,.submit-bar,.subjective-tools,.back-btn{display:none!important}.exam-layout{display:block}.container{width:100%}.paper-section{break-inside:auto}.question{break-inside:avoid}.reference{display:block!important}body{background:#fff}.exam-header{padding-top:0}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">答</div><div>2026—2027 考题<small>LOCAL PRACTICE</small></div></div>
+    <div class="local-pill" title="作答记录只保存在当前浏览器"><span class="dot"></span>本地自动保存</div>
+  </header>
+  <div id="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div hidden aria-hidden="true"><img src="assets/mechanical-question.svg" alt=""><img src="assets/mechanical-answer.svg" alt=""><img src="assets/encoder.svg" alt=""></div>
+  <script>
+  'use strict';
+  const C=(id,n,stem,options,answer,points=1,extra={})=>({id,n,type:'choice',stem,options,answer:Array.isArray(answer)?answer:[answer],points,...extra});
+  const J=(id,n,stem,answer,points=1)=>({id,n,type:'judge',stem,answer:[answer],points});
+  const F=(id,n,stem,accept,points=2,display=null)=>({id,n,type:'fill',stem,accept,answer:display||accept.map(a=>a[0]),points});
+  const S=(id,n,stem,reference,extra={})=>({id,n,type:'subjective',stem,reference,points:0,...extra});
+  const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const STORE_KEY='exam-card-2026-2027:v1';
+  const SUBJECTS={
+    mechanical:{
+      title:'机械制图',short:'机',subtitle:'期末考试题（A卷）',accent:'#4f46e5',badge:'原卷答案',totalLabel:'客观题 80 分',maxScore:80,
+      description:'选择、填空与判断自动评分；两道综合题仅作答案核对。',
+      scoring:'按原卷分值：选择 40 分、填空 20 分、判断 20 分。综合题 20 分不计入自动评分。',
+      sections:[
+        {title:'一、选择题',note:'每小题 2 分，共 40 分',questions:[
+          C('m1',1,'比例是指（ ）。',['图形与实物相应要素的线性尺寸之比','图形面积与实物面积之比','图线长度与图幅宽度之比','实物尺寸与图形尺寸之差'],'A',2),
+          C('m2',2,'A4图纸的幅面尺寸是（ ）。',['210 mm × 297 mm','297 mm × 420 mm','420 mm × 594 mm','148 mm × 210 mm'],'A',2),
+          C('m3',3,'机械图样中，粗线与细线的线宽比例一般为（ ）。',['1∶1','2∶1','3∶1','4∶1'],'B',2),
+          C('m4',4,'一个完整的尺寸一般由尺寸界线、尺寸线和（ ）组成。',['尺寸数字','轮廓线','中心线','箭头'],'A',2),
+          C('m5',5,'标注圆的直径时，尺寸数字前应加注（ ）。',['R','φ','S','M'],'B',2),
+          C('m6',6,'机件的真实大小应以（ ）为依据。',['图形的大小','绘图的准确度','图样上标注的尺寸数值','绘图比例'],'C',2),
+          C('m7',7,'平面图形中，定形尺寸和定位尺寸全部标注出来的线段称为（ ）。',['已知线段','中间线段','连接线段','辅助线段'],'A',2),
+          C('m8',8,'投射线互相平行且与投影面垂直的投影法称为（ ）。',['中心投影法','斜投影法','正投影法','轴测投影法'],'C',2),
+          C('m9',9,'三视图中，主视图是物体向（ ）投射所得的图形。',['正投影面V','水平投影面H','侧投影面W','任意平面'],'A',2),
+          C('m10',10,'三视图的投影规律是（ ）。',['长对正、高平齐、宽相等','长相等、高对正、宽平齐','长平齐、高相等、宽对正','长对正、宽平齐、高相等'],'A',2),
+          C('m11',11,'点的正面投影与水平投影的连线应（ ）。',['平行于OX轴','垂直于OX轴','平行于OZ轴','垂直于OY轴'],'B',2),
+          C('m12',12,'正垂线在正投影面V上的投影（ ）。',['反映实长','积聚为一点','为收缩的斜线','为一条曲线'],'B',2),
+          C('m13',13,'水平线在水平投影面H上的投影（ ）。',['积聚为一点','反映实长','必为竖线','必为横线'],'B',2),
+          C('m14',14,'正平面在正投影面V上的投影（ ）。',['积聚为横线','积聚为竖线','反映实形','为类似形'],'C',2),
+          C('m15',15,'正垂面在正投影面V上的投影积聚为（ ）。',['一点','一条斜线','一个圆','一个矩形'],'B',2),
+          C('m16',16,'当圆柱轴线垂直于水平投影面时，其俯视图的外形为（ ）。',['矩形','三角形','圆','椭圆'],'C',2),
+          C('m17',17,'球的三视图外形均为（ ）。',['圆','矩形','三角形','椭圆'],'A',2),
+          C('m18',18,'正等轴测图的三个轴间角均为（ ）。',['90°','100°','120°','135°'],'C',2),
+          C('m19',19,'由几个基本几何体叠加而成的组合体属于（ ）。',['叠加类组合体','切割类组合体','综合类组合体','相贯类组合体'],'A',2),
+          C('m20',20,'用垂直于圆柱轴线的平面截割圆柱，所得截交线是（ ）。',['椭圆','圆','两条平行素线','抛物线'],'B',2)
+        ]},
+        {title:'二、填空题',note:'每空 2 分，共 20 分',questions:[
+          F('m21',21,'图框格式分为不留装订边和________装订边两种。',[['留']]),
+          F('m22',22,'图样中可见轮廓线通常用________线绘制。',[['粗实','粗实线']],2,['粗实']),
+          F('m23',23,'圆弧半径的尺寸数字前应加注字母________。',[['R','r']],2,['R']),
+          F('m24',24,'确定平面图形中各组成部分形状和大小的尺寸称为________尺寸。',[['定形']]),
+          F('m25',25,'只标注定形尺寸而未标注定位尺寸的线段称为________线段。',[['连接']]),
+          F('m26',26,'三投影面体系中，H表示________投影面。',[['水平']]),
+          F('m27',27,'俯视图反映物体的长度和________。',[['宽','宽度']],2,['宽']),
+          F('m28',28,'一般位置直线的三面投影均为收缩的________线。',[['斜','斜直']],2,['斜']),
+          F('m29',29,'正等轴测图的轴向伸缩系数通常简化为________。',[['1','1.0']],2,['1']),
+          F('m30',30,'读组合体视图常用的基本方法是形体分析法和________分析法。',[['线面']])
+        ]},
+        {title:'三、判断题',note:'每题 2 分，共 20 分',questions:[
+          J('m31',31,'图样中的线性尺寸通常以毫米为单位，标注时必须逐个写出“mm”。','×',2),
+          J('m32',32,'机件的每一尺寸一般只标注一次，并标注在反映该结构最清楚的图形上。','√',2),
+          J('m33',33,'细点画线超出轮廓线约2～5 mm。','√',2),
+          J('m34',34,'主视图与俯视图之间应保持“高平齐”。','×',2),
+          J('m35',35,'投影面垂直线在其所垂直的投影面上的投影积聚为一点。','√',2),
+          J('m36',36,'一般位置平面的三面投影均为原实形的类似形。','√',2),
+          J('m37',37,'圆锥面的投影都具有积聚性。','×',2),
+          J('m38',38,'组合体只能由基本几何体叠加形成，不能通过切割形成。','×',2),
+          J('m39',39,'读组合体视图时，应将几个视图联系起来分析。','√',2),
+          J('m40',40,'组合体标注尺寸应做到正确、完整、清晰，既不能遗漏，也不能重复。','√',2)
+        ]},
+        {title:'四、综合题',note:'共 20 分，不计入自动评分',questions:[
+          S('m41',41,'根据主、俯视图补画左视图。（10分）','评分参考：左视图外轮廓正确6分；台阶水平线位置及图线正确3分；图面整洁、线型规范1分。',{image:'assets/mechanical-question.svg',answerImage:'assets/mechanical-answer.svg',originalPoints:10}),
+          S('m42',42,'简述用形体分析法识读组合体视图的基本步骤。（10分）','① 将组合体视图按线框分解为几个基本部分（3分）；\n② 运用三视图投影规律，分析各部分的形状及相互位置关系（4分）；\n③ 综合各部分的分析结果，想象并判断组合体的整体形状（3分）。',{originalPoints:10})
+        ]}
+      ]
+    },
+    industrial:{
+      title:'工业通信技术',short:'通',subtitle:'期末复习资料',accent:'#0284c7',badge:'原卷答案',totalLabel:'练习计分 40 分',maxScore:40,
+      description:'20 道选择题与 20 个填空自动评分；6 道简答题仅作答案核对。',
+      scoring:'原卷未注明选择、填空分值。网页按选择每题 1 分、填空每空 1 分统计，练习满分 40 分；简答题不计分。',
+      sections:[
+        {title:'一、选择题',note:'网页练习计分：每题 1 分',questions:[
+          C('i1',1,'模拟信号与数字信号的根本区别是（ ）。',['幅度大小','频率高低','是否连续取值','是否经过调制'],'C'),
+          C('i2',2,'下列调制方式中，属于模拟调制的是（ ）。',['ASK','FSK','AM','PSK'],'C'),
+          C('i3',3,'PCM（脉冲编码调制）过程不包括（ ）。',['抽样','量化','调制','编码'],'C'),
+          C('i4',4,'多路复用技术中，按频率划分信道的是（ ）。',['FDM','TDM','CDM','SDM'],'A'),
+          C('i5',5,'曼彻斯特编码的特点是（ ）。',['每个码元中间跳变表示数据，且可实现自同步','用高电平表示“1”，低电平表示“0”','依赖极性翻转表示数据，无自同步能力','需要外同步信号'],'A'),
+          C('i6',6,'数字调制中，抗噪声性能最好的是（ ）。',['2ASK','2FSK','2PSK','2DPSK'],'C'),
+          C('i7',7,'信道编码的目的是（ ）。',['提高信号功率','压缩信号带宽','降低误码率','增加传输速率'],'C'),
+          C('i8',8,'下列属于信源编码的是（ ）。',['PCM编码','汉明码','卷积码','循环码'],'A'),
+          C('i9',9,'调制解调器（Modem）的功能是实现（ ）。',['数字信号与模拟信号的转换','信号放大','信号滤波','多路复用'],'A'),
+          C('i10',10,'通信系统中，衡量传输可靠性的主要指标是（ ）。',['传输速率','误码率','带宽利用率','信噪比'],'B'),
+          C('i11',11,'基带信号是指（ ）。',['已调信号','未经过调制的原始信号','频带搬移后的信号','数字信号'],'B'),
+          C('i12',12,'误码率（BER）的定义是（ ）。',['错误码元数 / 总传输码元数','错误比特数 / 总传输比特数','错误码元数 / 总传输比特数','错误比特数 / 总传输码元数'],'A'),
+          C('i13',13,'（ ）是一种通信双方只能轮流地发送和接收的电路工作方式，适用于用户量不大的专业移动通信业务。',['半双工制','双工制','单工制','全双工制'],'A'),
+          C('i14',14,'PCM的基群的数码率为（ ）。',['34.368 Mb/s','139.264 Mb/s','2.048 Mb/s','64 kb/s'],'C'),
+          C('i15',15,'电话语音信号的频率为300 Hz～3400 Hz，对其抽样的频率最低为多少？（ ）',['600 Hz','1550 Hz','3400 Hz','6800 Hz'],'D'),
+          C('i16',16,'以下哪种调制方式不属于模拟调制（ ）。',['AM','FM','PM','ASK'],'D'),
+          C('i17',17,'光纤通信中，光信号在光纤中传播的原理是（ ）。',['折射','反射','全反射','散射'],'C'),
+          C('i18',18,'数字信号的特点是（ ）。',['连续变化','离散取值','模拟量','随时间连续变化'],'B'),
+          C('i19',19,'时分复用的原理是（ ）。',['按频率分割信道','按时间分割信道','按码型分割信道','按相位分割信道'],'B'),
+          C('i20',20,'以下哪个是数字通信系统的优点？（ ）',['抗干扰能力强','传输距离短','信号容易失真','需要较高的能量'],'A')
+        ]},
+        {title:'二、填空题',note:'网页练习计分：每空 1 分，共 20 分',questions:[
+          F('if1',1,'按调制方式的不同，通信系统可分为________和________。',[['基带通信系统','基带通信','基带'],['频带(调制)通信系统','频带调制通信系统','频带通信系统','调制通信系统','频带通信','频带']],1,['基带通信系统','频带（调制）通信系统']),
+          F('if2',2,'模拟传输主要应用在模拟通信系统中，常见的模拟调制方式有________、________、________。',[['调幅','AM','调幅AM','调幅(AM)'],['调频','FM','调频FM','调频(FM)'],['调相','PM','调相PM','调相(PM)']],1,['调幅（AM）','调频（FM）','调相（PM）']),
+          F('if3',3,'数字信号也可以经数字调制在模拟系统中传输，常见的数字调制有________、________、________。',[['幅移键控','ASK','幅移键控ASK','幅移键控(ASK)'],['频移键控','FSK','频移键控FSK','频移键控(FSK)'],['相移键控','PSK','相移键控PSK','相移键控(PSK)']],1,['幅移键控（ASK）','频移键控（FSK）','相移键控（PSK）']),
+          F('if4',4,'按照信号的流向和时间关系，可将信号的发送和接收方式分为________、________、________三种类型。',[['单工'],['半双工'],['全双工']],1),
+          F('if5',5,'模拟信号数字化过程中，抽样定理要求抽样频率必须大于信号最高频率的________倍。',[['2','二','两']],1,['2']),
+          F('if6',6,'模拟信号在幅度上是________的，在时间上可以________也可以________。',[['连续'],['连续'],['离散']],1),
+          F('if7',7,'最常用的信道复用方式是________、________、________和________。',[['频率复用','频分复用','FDM','频率复用FDM','频分复用FDM','频率复用(FDM)','频分复用(FDM)'],['时分复用','TDM','时分复用TDM','时分复用(TDM)'],['码分复用','CDM','码分复用CDM','码分复用(CDM)'],['空分复用','SDM','空分复用SDM','空分复用(SDM)']],1,['频率复用（FDM）','时分复用（TDM）','码分复用（CDM）','空分复用（SDM）']),
+          F('if8',8,'眼图的“眼睛”张开的大小反映________。',[['码间串扰的强弱','码间串扰','码间干扰的强弱','码间干扰']],1,['码间串扰的强弱'])
+        ]},
+        {title:'三、简答题',note:'不计分，仅提供参考答案核对',questions:[
+          S('is1',1,'通信系统有哪些质量指标？','有效性：传输速率、频带利用率、信道容量等，反映传输信息的快慢和信道利用程度。\n可靠性：误码率（BER）、误信率、信噪比等，反映传输信息的准确程度。\n适应性：对信道环境、业务类型变化的适应能力。\n经济性：设备成本、维护费用等。\n安全性：信息传输的保密性与抗干扰能力。'),
+          S('is2',2,'数字通信相比模拟通信有哪些主要优点？','抗干扰能力强：数字信号可再生中继，消除噪声积累。\n差错可控：便于采用信道编码进行检错和纠错，降低误码率。\n便于加密：数字信号易于实现加密处理，保密性好。\n便于集成化、小型化：数字电路易于集成，设备体积小、功耗低。\n便于综合业务传输：语音、数据、图像等均可数字化后统一传输和交换。\n传输质量好、距离远：中继再生后可长距离传输而不降低质量。\n灵活性强：便于与计算机连接和存储处理。'),
+          S('is3',3,'什么叫采样、量化和编码？','采样（抽样）：在时间上把连续模拟信号离散化，即按一定时间间隔抽取信号瞬时值，使时间上连续变为离散。抽样频率须满足抽样定理（≥2倍最高频率）。\n量化：在幅度上把抽样值离散化，将抽样值归并到有限个预先规定的电平上，用近似值表示，会产生量化误差（量化噪声）。\n编码：把量化后的电平值用二进制（或其他进制）数字代码表示，形成数字信号。三者合称PCM（脉冲编码调制）。'),
+          S('is4',4,'什么是多址技术？（10分）','多址技术是指在一个通信系统中，多个用户共享同一传输媒质（信道）时，为区分不同用户而采用的信道分配与接入方式。'),
+          S('is5',5,'采样后为什么要加保持电路？','采样后得到的是离散的窄脉冲，脉冲宽度窄、占空比小，直接送去量化编码时脉冲持续时间短，量化编码电路来不及完成转换，需要电平保持稳定；保持电路把采样值保持一段时间（零阶保持），使量化编码器有足够时间完成量化与编码；同时可减小高频分量、便于后续电路处理，提高转换精度和稳定性。因此，采样后加保持电路是为了给量化编码提供稳定、足够宽的电平信号。'),
+          S('is6',6,'简述时分多址技术的工作原理。','把时间轴划分为一个个周期性的帧，每帧再划分为若干个时隙；\n每个用户被分配一个（或几个）固定的时隙，在该时隙内独占信道发送信号；\n各用户按分配时隙轮流发送，互不重叠，接收端按相同时隙顺序提取各自信号；\n系统需要严格的时间同步，以保证各用户时隙对齐、不产生碰撞；\n时隙之间留有保护间隔，防止传播时延造成干扰。')
+        ]}
+      ]
+    },
+    sensor:{
+      title:'传感器应用技术',short:'传',subtitle:'强化训练题',accent:'#039855',badge:'AI 补全答案',ai:true,totalLabel:'客观题 70 分',maxScore:70,
+      description:'选择、判断与填空自动评分；计算题不计分，并按学号尾数生成核对答案。',
+      scoring:'按原卷分值：选择每空 1 分（30 分）、判断每题 1 分（20 分）、填空每空 2 分（20 分）。计算题 30 分不计入自动评分。',
+      sections:[
+        {title:'一、选择题',note:'每个括号选 1 个英文大写字母，每空 1 分，共 30 分',questions:[
+          C('s1',1,'湿敏电阻，用交流电作为激励电源是为了（ ）。',['提高灵敏度','防止产生极化、电解作用','减少交流电桥平衡难度'],'B'),
+          C('s2',2,'传感器能感知的输入量越小，说明（ ）。',['线性度越好','迟滞性越低','寿命越长','分辨率越高'],'D'),
+          C('s3',3,'对于腐蚀性介质及危险场合的参数检测，可采用（ ）方法。',['动态测量','静态测量','非接触式测量','接触式测量'],'C'),
+          C('s4',4,'人造卫星的光电池是利用（ ）工作的，晒太阳取暖利用的是（ ），通常植物生长利用的是（ ）。',['光电效应','光化学效应','光热效应','感光效应'],['A','C','B']),
+          C('s5',5,'光敏电阻的暗电阻越（ ），亮电阻越（ ），则性能越好。',['大','小'],['A','B']),
+          C('s6',6,'遥控器通常利用红外线传感器工作，其接收装置不包括（ ）。',['光滤波器','编码调制放大电路','光敏二极管','微处理器'],'D'),
+          C('s7',7,'光纤传感器具有（ ）和（ ）的特点，所以被广泛用于研究中。',['绝缘性','抗电磁干扰','非入侵性','灵敏度高','宜远传输'],['A','B']),
+          C('s8',8,'磁敏电阻可选用（ ）原材料制成。',['锑化铟','硒化钾','钙化钠'],'A'),
+          C('s9',9,'线性型霍尔传感器一般由（ ）与（ ）组成。',['霍尔元件','稳压电路','放大器','整流电路'],['A','C']),
+          C('s10',10,'电涡流探头的外壳适宜采用（ ）材料制作。',['纯钛','玻璃','黄铜','塑料','不锈钢'],'D'),
+          C('s11',11,'测量固体或者液体物位时，应选用（ ）电容式位移传感器。',['变间隙型','变面积型','变介电常数型','空气间隙型'],'C'),
+          C('s12',12,'光栅数字传感器测量精度高、分辨率高、测量范围大、动态特性好，适用于非接触式动态测量，易于实现（ ），广泛用于数控机床与精密测量中。',['数字控制','模拟控制','自动控制','积分控制'],'C'),
+          C('s13',13,'接近传感器属于（ ）式自动开关。',['接触','非接触','视觉','触觉'],'B'),
+          C('s14',14,'电子秤中所使用的应变片应选择（ ）应变片。为了提高集成度，测量气体压力时应选择（ ）。一次性、几百个应力试验测点应选择（ ）应变片。',['金属丝式','金属箔式','电阻式','固态压阻式'],['B','D','A']),
+          C('s15',15,'压电式力传感器是一种典型的（ ）传感器。',['次声波','自发电式','引力场','磁场'],'B'),
+          C('s16',16,'电感式传感器的测量转换电路一般采用（ ）电路。',['放大','耦合','电桥','差动'],'C'),
+          C('s17',17,'我国日常生活中普遍使用的温标是（ ）。',['华氏','国际实用','热力学','摄氏'],'D'),
+          C('s18',18,'测量CPU散热片的温度应选用（ ）型热电偶；测量锅炉烟道中的烟气温度应选用（ ）型热电偶；测量100米深的岩石钻孔中的温度应选用（ ）型热电偶。',['普通','铠装','薄膜','电热堆'],['C','A','B']),
+          C('s19',19,'热电阻常用的材料有（ ）热电阻或者（ ）电阻。',['银','钛','铂','铜'],['C','D']),
+          C('s20',20,'对家用电器或电子仪器进行过热保护，最好使用（ ）。',['半导体热敏电阻','PN结温度传感器','热电偶'],'A')
+        ]},
+        {title:'二、判断题',note:'每题 1 分，共 20 分',questions:[
+          J('sj1',1,'因为超声波在空气中的衰减比较厉害，所以当测量液位变化较大时，应该采用相应措施进行补偿。','√'),
+          J('sj2',2,'没有采用传感器是第一代机器人的重要特征。','√'),
+          J('sj3',3,'对于8421码制的编码器的码盘，在正、反转时，由于电刷安装“不精确”会引起机械偏差，容易产生错码，因此安装它时要求非常严格。','√'),
+          J('sj4',4,'对于循环码的相邻两个数码之间只有一位变化，即使安装不到位，产生的误差最多也只是最低位，所以采用循环码盘比8421码盘的精度更佳。','√'),
+          J('sj5',5,'循环码实际是二进制码的异或运算，也就是“不进位”加法运算。','√'),
+          J('sj6',6,'模拟型集成温度传感器比数字型的抗电磁干扰能力更佳。','×'),
+          J('sj7',7,'正温度系数的热敏电阻具有温度降低电阻变小的特点。','√'),
+          J('sj8',8,'目前市场上出售的SnO₂气敏元件大多为测量电极与加热器分离的旁热式结构。','√'),
+          J('sj9',9,'使用气敏电阻时，应尽量避免将其置于无油污、无灰尘的环境中，避免老化。','×'),
+          J('sj10',10,'被称为“城市煤气传感器”的γ-Fe₂O₃气敏元件对液化石油气的主要成分灵敏度较高。','×'),
+          J('sj11',11,'结露传感器对低湿不敏感，只对高湿敏感，所以通常它不用于测温，而是作为提供开关信号作用。','√'),
+          J('sj12',12,'通常电阻式湿度传感器必须使用直流电源，否则它会劣化失效。','×'),
+          J('sj13',13,'生物传感器的好坏主要取决于生物敏感膜和信号转换器。','√'),
+          J('sj14',14,'在实际使用中，压电式超声波传感器最为常用。','√'),
+          J('sj15',15,'频率大于20 Hz的声波叫“次声波”。','×'),
+          J('sj16',16,'微波传感器主要是由微波振荡器和微波天线两大部分组成，其中后者是产生微波的装置。','×'),
+          J('sj17',17,'如果微波源与转换器合二为一，则称为自振式微波传感器。','√'),
+          J('sj18',18,'机器人的听觉系统通常是利用光电传感器构成的。','×'),
+          J('sj19',19,'微波是波长范围在1 mm至1 cm的波。','×'),
+          J('sj20',20,'味觉检测只有pH试剂方法。','×')
+        ]},
+        {title:'三、填空题',note:'每空 2 分，共 20 分',questions:[
+          F('sf1',1,'汽车的普通倒车雷达就是一种________波位移传感器组成的测距系统。',[['超声','超声波']],2,['超声']),
+          F('sf2',2,'差动电容式压力传感器中，________的变化经测量电路，转换成与压力相对应的电流或电压的变化。',[['电容','电容量','差动电容','差动电容量','电容(电容量)','电容量(电容)']],2,['电容（电容量）']),
+          F('sf3',3,'用来测量CO、SO₂等气体的固体电介质属于________传感器。',[['气敏','半导体气敏','固体电解质气敏','固体电介质气敏']],2,['气敏']),
+          F('sf4',4,'湿度是指空气中所含________的量。',[['水蒸气','水汽']],2,['水蒸气']),
+          F('sf5',5,'大型分析仪器的成本________于生物传感器连同测定仪。',[['高']],2),
+          F('sf6',6,'超声波在液体中的衰减比它在空气中的衰减________。',[['小']],2),
+          F('sf7',7,'听觉传感器的工作原理多为________电效应和________电效应。',[['压','压电'],['磁','磁电']],2,['压','磁']),
+          F('sf8',8,'生物传感器分为________传感器、________传感器、微生物传感器、细胞传感器、免疫传感器等等。',[['酶'],['组织']],2)
+        ]},
+        {title:'四、计算题',note:'A题6分，B题24分；不计入自动评分',dynamic:'encoder',questions:[
+          S('sa', 'A','有些温度计是以华氏温标显示的。假如现在的空气温度为15℃，根据 θF = 1.8t + 32，请列出过程，计算出其对应的华氏温度。','已知：t = 15℃，θF = 1.8t + 32。\n代入：θF = 1.8 × 15 + 32 = 27 + 32 = 59。\n答：对应的华氏温度为59°F。',{originalPoints:6}),
+          S('sb1','B-1','先求出X值。','',{dynamic:'x',image:'assets/encoder.svg',originalPoints:24}),
+          S('sb2','B-2','求出X值对应的十六进制码，结尾标注H。（过程使用除法竖式）','',{dynamic:'hex'}),
+          S('sb3','B-3','求出X对应的二进制码（8421码），结尾标注B。','',{dynamic:'binary'}),
+          S('sb4','B-4','求出X对应的循环码，结尾标注R。','',{dynamic:'gray'})
+        ]}
+      ]
+    }
+  };
+  let store=loadStore();
+  let revealed={};
+  let storageOK=true;
+  let toastTimer;
+  const app=document.getElementById('app');
+
+  function loadStore(){try{const raw=localStorage.getItem(STORE_KEY);const parsed=raw?JSON.parse(raw):{};return parsed&&typeof parsed==='object'?parsed:{}}catch(e){return {}}}
+  function getState(key){if(!store[key]||typeof store[key]!=='object')store[key]={answers:{},submitted:false,score:null,updatedAt:null,submittedAt:null,studentTail:'17'};if(!store[key].answers)store[key].answers={};return store[key]}
+  function saveStore(show=false){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));storageOK=true;if(show)toast('已保存到当前浏览器')}catch(e){storageOK=false;toast('浏览器禁止本地存储，本次记录无法保留')}updateSaveLabel()}
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function norm(v){return String(v??'').trim().toLowerCase().replace(/[\s　]/g,'').replace(/[（）]/g,m=>m==='（'?'(':')').replace(/[：:，,。；;]/g,'')}
+  function allQuestions(subject){return subject.sections.flatMap(sec=>sec.questions)}
+  function blankCount(q){return q.type==='subjective'?1:q.answer.length}
+  function totalUnits(subject){return allQuestions(subject).reduce((n,q)=>n+blankCount(q),0)}
+  function answeredUnits(subject,state){let n=0;allQuestions(subject).forEach(q=>{if(q.type==='subjective'){if(String(state.answers[q.id+':0']||'').trim())n++}else{for(let i=0;i<q.answer.length;i++)if(String(state.answers[q.id+':'+i]??'').trim())n++}});return n}
+  function formatTime(iso){if(!iso)return '尚未保存';try{return new Date(iso).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return '已保存'}}
+  function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+  function currentRoute(){const key=location.hash.replace(/^#\/?/,'');return SUBJECTS[key]?key:'home'}
+  function navigate(key){if(location.hash==='#/'+key)render();else location.hash='#/'+key}
+  function updateSaveLabel(){const el=document.querySelector('.save-state');if(el){const key=currentRoute();el.textContent=storageOK?'最后保存：'+formatTime(key==='home'?null:getState(key).updatedAt):'本地保存不可用'}}
+
+  function renderHome(){
+    document.title='2026—2027 考题答题卡';
+    const cards=Object.entries(SUBJECTS).map(([key,s])=>{
+      const st=getState(key),done=answeredUnits(s,st),total=totalUnits(s),pct=total?Math.round(done/total*100):0;
+      const score=st.submitted&&st.score?`上次客观题：${st.score.earned} / ${st.score.max} 分`:(done?'继续上次作答':'尚未开始');
+      return `<article class="subject-card" style="--accent:${s.accent}">
+        <div class="subject-top"><div class="subject-icon">${s.short}</div><span class="tag ${s.ai?'ai':''}">${s.badge}</span></div>
+        <h2>${s.title}</h2><p class="subject-sub">${s.subtitle}</p>
+        <div class="subject-stats"><div class="stat"><span>题目与作答项</span><strong>${total} 项</strong></div><div class="stat"><span>自动评分</span><strong>${s.totalLabel}</strong></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-meta"><span>已完成 ${done} / ${total}</span><span>${pct}%</span></div>
+        <button class="card-action" data-action="open" data-subject="${key}">${done?'继续答题':'开始答题'} →</button><div class="last-score">${score}</div>
+      </article>`}).join('');
+    app.innerHTML=`<main class="container"><section class="hero"><div><div class="eyebrow">2026—2027 · 第一学期</div><h1>三科考题，<br>一张网页答题卡。</h1><p>机械制图、工业通信技术、传感器应用技术。客观题自动评分，问答与计算题提供参考答案核对。</p></div><aside class="hero-note"><strong>作答记录不上传</strong>所有答案和成绩只保存在这台设备的当前浏览器中。刷新或下次打开可继续；清除浏览器网站数据会同时清除记录。</aside></section><section class="subject-grid">${cards}</section><footer class="page-footer">题目按所提供原卷整理 · 传感器参考答案由 AI 补全，建议结合课程要求核对</footer></main>`;
+  }
+
+  function grade(subject,state){
+    let earned=0,max=0,correct=0,wrong=0,unanswered=0;
+    allQuestions(subject).forEach(q=>{if(q.type==='subjective')return;for(let i=0;i<q.answer.length;i++){
+      max+=q.points;const val=state.answers[q.id+':'+i];if(val===undefined||String(val).trim()===''){unanswered++;continue}
+      let ok=false;if(q.type==='fill')ok=q.accept[i].some(a=>norm(a)===norm(val));else ok=String(val)===String(q.answer[i]);
+      if(ok){earned+=q.points;correct++}else wrong++;
+    }});
+    return {earned,max,correct,wrong,unanswered};
+  }
+  function questionCorrect(q,state){if(q.type==='subjective')return null;let any=false,all=true;for(let i=0;i<q.answer.length;i++){const val=state.answers[q.id+':'+i];if(val===undefined||String(val).trim()===''){all=false;continue}any=true;let ok=q.type==='fill'?q.accept[i].some(a=>norm(a)===norm(val)):String(val)===String(q.answer[i]);if(!ok)all=false}return any&&all}
+  function encoderValues(state){let n=parseInt(state.studentTail,10);if(!Number.isFinite(n)||n<0||n>99)n=17;const factor=n<=9?20:(n<=30?6:2),x=n*factor,bin=x.toString(2),gray=(x^(x>>1)).toString(2),hex=x.toString(16).toUpperCase();return {n,factor,x,bin,gray,hex}}
+  function divisionSteps(x){let n=x,rows=[];do{const q=Math.floor(n/16),r=n%16;rows.push(`${n} ÷ 16 = ${q} …… ${r.toString(16).toUpperCase()}`);n=q}while(n>0);return rows.join('\n')}
+  function dynamicReference(q,state){const v=encoderValues(state);if(q.dynamic==='x')return `学号尾数 ${v.n} 属于${v.n<=9?'个位数（0～9）':v.n<=30?'10～30':'31～99'}档，应乘以 ${v.factor}。\nX = ${v.n} × ${v.factor} = ${v.x}。`;
+    if(q.dynamic==='hex')return `用短除法，余数从下往上读：\n${divisionSteps(v.x)}\n所以 ${v.x} = ${v.hex}H。`;
+    if(q.dynamic==='binary'){let weights=[];for(let i=v.bin.length-1;i>=0;i--)if(v.bin[v.bin.length-1-i]==='1')weights.push(2**i);return `按8421权值展开：\n${v.x}${weights.length?' = '+weights.join(' + '):''}\n所以 ${v.x} = ${v.bin}B。`}
+    if(q.dynamic==='gray'){const len=v.bin.length,shift=(v.x>>1).toString(2).padStart(len,'0');return `循环码（格雷码）换算：G = B XOR (B右移1位)，相同为0、不同为1。\n  ${v.bin}\n⊕ ${shift}\n= ${v.gray}\n所以 ${v.x} 的循环码为 ${v.gray}R。`}
+    return q.reference;
+  }
+  function answerValue(state,q,i){return state.answers[q.id+':'+i]??''}
+  function renderChoice(q,state){
+    const opts=q.type==='judge'?['√','×']:q.options;
+    return q.answer.map((ans,i)=>`<div class="${q.answer.length>1?'blank-group':''}">${q.answer.length>1?`<div class="blank-label">第${i+1}个括号</div>`:''}<div class="option-list">${opts.map((text,j)=>{const letter=q.type==='judge'?text:LETTERS[j],checked=String(answerValue(state,q,i))===letter?'checked':'';return `<label class="option"><input type="radio" name="${q.id}-${i}" value="${letter}" data-q="${q.id}" data-blank="${i}" ${checked}><span class="option-letter">${q.type==='judge'?'':letter+'.'}</span><span class="option-text">${esc(text)}</span></label>`}).join('')}</div></div>`).join('');
+  }
+  function renderFill(q,state){return `<div class="fill-list">${q.answer.map((a,i)=>`<div class="fill-row"><label>第${i+1}空</label><input class="fill-input" type="text" value="${esc(answerValue(state,q,i))}" data-q="${q.id}" data-blank="${i}" placeholder="输入答案" autocomplete="off"></div>`).join('')}</div>`}
+  function renderFeedback(q,state){if(!state.submitted||q.type==='subjective')return '';const rows=q.answer.map((ans,i)=>{const val=String(answerValue(state,q,i)).trim();let ok=val&&(q.type==='fill'?q.accept[i].some(a=>norm(a)===norm(val)):String(val)===String(ans));return `<div class="feedback-row"><span>第${i+1}空：${val?(ok?'回答正确':'你的答案：'+esc(val)):'未作答'}</span><span><strong>参考答案：${esc(ans)}</strong></span></div>`}).join('');const all=questionCorrect(q,state);const any=q.answer.some((a,i)=>String(answerValue(state,q,i)).trim());return `<div class="feedback ${all?'good':any?'bad':'missed'}">${rows}</div>`}
+  function renderQuestion(q,state){
+    const correct=state.submitted?questionCorrect(q,state):null,status=correct===null?'':correct?'correct':'incorrect';
+    let body='',ref='';
+    if(q.type==='choice'||q.type==='judge')body=renderChoice(q,state);
+    else if(q.type==='fill')body=renderFill(q,state);
+    else{
+      body=`<textarea class="answer-input" data-q="${q.id}" data-blank="0" placeholder="在此写下你的作答或计算过程……">${esc(answerValue(state,q,0))}</textarea><div class="subjective-tools"><button class="small-btn" data-action="reveal" data-qid="${q.id}">${revealed[q.id]?'收起参考答案':'查看参考答案'}</button><span class="unscored">不计分，仅供核对</span></div>`;
+      if(revealed[q.id]){const text=q.dynamic?dynamicReference(q,state):q.reference;ref=`<div class="reference"><strong>参考答案</strong>${esc(text)}${q.answerImage?`<img class="question-image" src="${q.answerImage}" alt="机械制图综合题参考答案">`:''}</div>`}
+    }
+    return `<article class="question ${status}" id="q-${q.id}"><div class="q-head"><span class="q-number">${q.n}</span><div class="q-title">${esc(q.stem)}</div><span class="q-type">${q.type==='choice'?'选择':q.type==='judge'?'判断':q.type==='fill'?'填空':'主观题'}</span><span class="q-points">${q.type==='subjective'?'不计分':q.points*q.answer.length+' 分'}</span></div>${q.image?`<img class="question-image" src="${q.image}" alt="题目插图">`:''}${body}${renderFeedback(q,state)}${ref}</article>`;
+  }
+  function renderDynamicPanel(sec,state){if(sec.dynamic!=='encoder')return '';const v=encoderValues(state);return `<div class="student-panel"><h3>编码器计算：先填写学号尾数</h3><p>个位数（0～9）乘20；10～30乘6；31～99乘2。参考答案随尾数自动更新，当前 X = ${v.x}。</p><div class="student-controls"><input id="student-tail" data-tail type="number" min="0" max="99" step="1" value="${esc(state.studentTail)}" aria-label="学号尾数"><button class="small-btn" data-action="generate">生成我的参考答案</button></div></div>`}
+  function renderExam(key){
+    const s=SUBJECTS[key],st=getState(key),done=answeredUnits(s,st),total=totalUnits(s),result=st.submitted&&st.score?st.score:null;
+    document.title=s.title+'｜考题答题卡';
+    const nav=s.sections.map(sec=>`<div class="nav-section"><div class="nav-section-title">${sec.title}</div><div class="number-grid">${sec.questions.map(q=>{const answered=q.type==='subjective'?String(st.answers[q.id+':0']||'').trim():q.answer.some((a,i)=>String(st.answers[q.id+':'+i]??'').trim());const ok=st.submitted?questionCorrect(q,st):null;return `<button class="number-btn ${answered?'answered':''} ${ok===true?'correct':ok===false?'incorrect':''}" data-action="anchor" data-anchor="q-${q.id}" title="${sec.title} 第${q.n}题">${q.n}</button>`}).join('')}</div></div>`).join('');
+    const sections=s.sections.map(sec=>`<section class="paper-section"><div class="section-heading"><div><h2>${sec.title}</h2><p>${sec.note}</p></div><span class="section-points">${sec.questions.reduce((n,q)=>n+q.points*(q.answer?q.answer.length:0),0)} 分计分</span></div>${renderDynamicPanel(sec,st)}${sec.questions.map(q=>renderQuestion(q,st)).join('')}</section>`).join('');
+    app.innerHTML=`<main class="container"><div class="exam-header"><div class="exam-title-wrap"><a class="back-btn" href="#/home">← 返回</a><div><h1>${s.title}</h1><p>${s.subtitle} · 2026—2027 学年度第 1 学期</p></div></div><div class="exam-actions"><button class="danger-btn" data-action="reset" data-subject="${key}">清空本科作答</button><button class="primary-btn" data-action="submit" data-subject="${key}">提交并评分</button></div></div>
+      <div class="notice ${storageOK?'':'storage-error'}"><span>${s.scoring} ${s.ai?'<strong>本科答案由 AI 补全，供复习核对。</strong>':''}</span><span class="save-state">最后保存：${formatTime(st.updatedAt)}</span></div>
+      ${result?`<section class="result-card"><div><div class="result-score">${result.earned}<small> / ${result.max} 分</small></div><div class="result-detail">客观题自动评分 · 主观题不计分</div></div><div><div>本次完成 ${done} / ${total} 项</div><div class="result-badges"><span class="result-badge">答对 ${result.correct} 空</span><span class="result-badge">答错 ${result.wrong} 空</span><span class="result-badge">未答 ${result.unanswered} 空</span></div></div></section>`:''}
+      <div class="exam-layout"><aside class="sidebar"><h3>答题卡</h3><div class="sidebar-help">点击题号跳转；提交后显示对错。</div>${nav}<div class="legend"><span><i class="l-a"></i>已答</span><span><i class="l-g"></i>答对</span><span><i class="l-b"></i>答错</span></div></aside><div>${sections}<div class="submit-bar"><p>已完成 <strong>${done} / ${total}</strong> 项。作答自动保存在当前浏览器，提交后可查看客观题参考答案。</p><button class="primary-btn" data-action="submit" data-subject="${key}">提交并评分</button></div></div></div></main>`;
+  }
+  function render(){const route=currentRoute();if(route==='home')renderHome();else renderExam(route)}
+
+  app.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-action]');if(!btn)return;const action=btn.dataset.action;
+    if(action==='open')navigate(btn.dataset.subject);
+    if(action==='anchor'){const el=document.getElementById(btn.dataset.anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(action==='reveal'){const id=btn.dataset.qid;revealed[id]=!revealed[id];render()}
+    if(action==='generate'){const key=currentRoute(),st=getState(key),input=document.querySelector('[data-tail]');let n=parseInt(input.value,10);if(!Number.isFinite(n)||n<0||n>99||String(n)!==input.value.trim()){toast('请输入0～99的整数尾数');return}st.studentTail=String(n);st.updatedAt=new Date().toISOString();saveStore();render();toast('已生成尾数 '+n+' 的参考答案')}
+    if(action==='submit'){const key=btn.dataset.subject,st=getState(key),score=grade(SUBJECTS[key],st);st.score=score;st.submitted=true;st.submittedAt=new Date().toISOString();st.updatedAt=st.submittedAt;saveStore();render();window.scrollTo({top:0,behavior:'smooth'});toast(`客观题得分：${score.earned} / ${score.max} 分`)}
+    if(action==='reset'){const key=btn.dataset.subject;if(confirm('确定清空本科目的全部答案和成绩吗？此操作只影响当前浏览器。')){delete store[key];revealed={};saveStore();render();toast('本科目作答已清空')}}
+  });
+  app.addEventListener('input',e=>{
+    const el=e.target;if(el.matches('[data-tail]'))return;const qid=el.dataset.q;if(!qid)return;const key=currentRoute();if(!SUBJECTS[key])return;const st=getState(key);st.answers[qid+':'+el.dataset.blank]=el.value;st.submitted=false;st.score=null;st.updatedAt=new Date().toISOString();saveStore();const rc=document.querySelector('.result-card');if(rc)rc.remove();updateSaveLabel();
+  });
+  app.addEventListener('change',e=>{const el=e.target;if(el.matches('input[type="radio"][data-q]')){const key=currentRoute(),done=answeredUnits(SUBJECTS[key],getState(key));const bar=document.querySelector('.submit-bar p');if(bar)bar.innerHTML=`已完成 <strong>${done} / ${totalUnits(SUBJECTS[key])}</strong> 项。答案已修改，请重新提交评分。`;render()}});
+  window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+  if(!location.hash)history.replaceState(null,'','#/home');
+  render();
+  </script>
+</body>
+</html>
