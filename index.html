@@ -175,7 +175,7 @@
       ]
     },
     sensor:{
-      title:'传感器应用技术',short:'传',subtitle:'强化训练题',accent:'#039855',badge:'AI 补全答案',ai:true,totalLabel:'客观题 70 分',maxScore:70,
+      title:'传感器应用技术',short:'传',subtitle:'强化训练题',accent:'#039855',badge:'评分卷答案',totalLabel:'客观题 70 分',maxScore:70,
       description:'选择、判断与填空自动评分；计算题不计分，并按学号尾数生成核对答案。',
       scoring:'客观题 70 分，按空给分；计算题不计分。',
       sections:[
@@ -189,11 +189,11 @@
           C('s7',7,'光纤传感器具有（ ）和（ ）的特点，所以被广泛用于研究中。',['绝缘性','抗电磁干扰','非入侵性','灵敏度高','宜远传输'],['A','B']),
           C('s8',8,'磁敏电阻可选用（ ）原材料制成。',['锑化铟','硒化钾','钙化钠'],'A'),
           C('s9',9,'线性型霍尔传感器一般由（ ）与（ ）组成。',['霍尔元件','稳压电路','放大器','整流电路'],['A','C']),
-          C('s10',10,'电涡流探头的外壳适宜采用（ ）材料制作。',['纯钛','玻璃','黄铜','塑料','不锈钢'],'D'),
+          C('s10',10,'电涡流探头的外壳适宜采用（ ）材料制作。',['纯钛','玻璃','黄铜','塑料','不锈钢'],[['C','E']]),
           C('s11',11,'测量固体或者液体物位时，应选用（ ）电容式位移传感器。',['变间隙型','变面积型','变介电常数型','空气间隙型'],'C'),
           C('s12',12,'光栅数字传感器测量精度高、分辨率高、测量范围大、动态特性好，适用于非接触式动态测量，易于实现（ ），广泛用于数控机床与精密测量中。',['数字控制','模拟控制','自动控制','积分控制'],'C'),
           C('s13',13,'接近传感器属于（ ）式自动开关。',['接触','非接触','视觉','触觉'],'B'),
-          C('s14',14,'电子秤中所使用的应变片应选择（ ）应变片。为了提高集成度，测量气体压力时应选择（ ）。一次性、几百个应力试验测点应选择（ ）应变片。',['金属丝式','金属箔式','电阻式','固态压阻式'],['B','D','A']),
+          C('s14',14,'电子秤中所使用的应变片应选择（ ）应变片。为了提高集成度，测量气体压力时应选择（ ）。一次性、几百个应力试验测点应选择（ ）应变片。',['金属丝式','金属箔式','电阻式','固态压阻式'],['A','B','B']),
           C('s15',15,'压电式力传感器是一种典型的（ ）传感器。',['次声波','自发电式','引力场','磁场'],'B'),
           C('s16',16,'电感式传感器的测量转换电路一般采用（ ）电路。',['放大','耦合','电桥','差动'],'C'),
           C('s17',17,'我国日常生活中普遍使用的温标是（ ）。',['华氏','国际实用','热力学','摄氏'],'D'),
@@ -218,7 +218,7 @@
           J('sj14',14,'在实际使用中，压电式超声波传感器最为常用。','√'),
           J('sj15',15,'频率大于20 Hz的声波叫“次声波”。','×'),
           J('sj16',16,'微波传感器主要是由微波振荡器和微波天线两大部分组成，其中后者是产生微波的装置。','×'),
-          J('sj17',17,'如果微波源与转换器合二为一，则称为自振式微波传感器。','√'),
+          J('sj17',17,'如果微波源与转换器合二为一，则称为有源微波传感器。','×'),
           J('sj18',18,'机器人的听觉系统通常是利用光电传感器构成的。','×'),
           J('sj19',19,'微波是波长范围在1 mm至1 cm的波。','×'),
           J('sj20',20,'味觉检测只有pH试剂方法。','×')
@@ -293,10 +293,17 @@
 
   function formatScore(n){return Math.round((Number(n)+Number.EPSILON)*100)/100}
   function fmt(n){return String(formatScore(n))}
+  function acceptedChoices(q,i){const a=q.answer[i];return (Array.isArray(a)?a:[a]).map(v=>String(v).trim().toUpperCase())}
+  function referenceLabel(q,i,order){
+    if(q.type!=='choice')return String(q.answer[i]);
+    const pos=acceptedChoices(q,i).map(v=>valueIndex(q,v)).filter(p=>p>=0);
+    if(order)pos.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+    return pos.map(p=>shownValue(q,p,order)).join(' 或 ');
+  }
   function isBlankCorrect(q,i,val){
     if(val===undefined||String(val).trim()==='')return false;
     if(q.type==='fill')return q.accept[i].some(a=>norm(a)===norm(val));
-    return String(val).trim().toUpperCase()===String(q.answer[i]).trim().toUpperCase();
+    return acceptedChoices(q,i).includes(String(val).trim().toUpperCase());
   }
   function questionResult(q,state){
     const count=q.answer.length;let earned=0,answered=0,correct=0,wrong=0,unanswered=0;
@@ -341,7 +348,7 @@
     const r=questionResult(q,state),order=optionOrder(q,ctx);
     const rows=q.answer.map((ans,i)=>{const val=String(answerValue(state,q,i)).trim(),ok=isBlankCorrect(q,i,val);
       const shown=val?(q.type==='choice'?shownValue(q,valueIndex(q,val),order):val):'';
-      const ref=q.type==='choice'?shownValue(q,valueIndex(q,ans),order):ans;
+      const ref=referenceLabel(q,i,order);
       return `<div class="feedback-row"><span>第${i+1}空：${val?(ok?'正确':'你的答案：'+esc(shown)):'未作答'}</span><span><strong>参考答案：${esc(ref)}</strong></span></div>`}).join('');
     const cls=r.status==='correct'?'good':r.status==='partial'?'partial':r.status==='empty'?'missed':'bad';
     const summary=q.answer.length>1?`<div class="feedback-summary">本题 ${fmt(r.earned)} / ${fmt(r.max)} 分${r.status==='partial'?' · 部分正确':''}</div>`:'';
