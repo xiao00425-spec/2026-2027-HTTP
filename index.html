@@ -44,8 +44,8 @@
   function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
   function optionOrder(q,ctx){
     if(!ctx||!ctx.on)return null;
-    if(q.type!=='choice'&&q.type!=='judge')return null;
-    const n=q.type==='judge'?2:q.options.length;
+    if(q.type!=='choice')return null;
+    const n=q.options.length;
     if(n<2)return null;
     const arr=Array.from({length:n},(_,i)=>i);let st=(hashStr(q.id+'#'+ctx.seed)>>>0)||123456789;
     const rnd=()=>{st=(Math.imul(st,1664525)+1013904223)>>>0;return st/4294967296};
